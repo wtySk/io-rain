@@ -1,0 +1,15 @@
+{
+  "name": "lo-rain-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lightweight macOS desktop rain & snow overlay",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx electron .",
+    "dev": "npx electron . --dev",
+    "postinstall": "node -e \"console.log('Electron', require('electron/package.json').version)\""
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
