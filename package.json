@@ -3,13 +3,56 @@
   "version": "0.1.0",
   "private": true,
   "description": "Lightweight macOS desktop rain & snow overlay",
+  "author": "lo-rain",
   "main": "main.js",
   "scripts": {
     "start": "npx electron .",
     "dev": "npx electron . --dev",
+    "build": "electron-builder --mac",
+    "build:app": "electron-builder --mac dir",
     "postinstall": "node -e \"console.log('Electron', require('electron/package.json').version)\""
   },
+  "build": {
+    "appId": "cafe.lo.rain.local",
+    "productName": "lo-rain",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "dmg": {
+      "title": "lo-rain ${version}"
+    }
+  },
   "devDependencies": {
-    "electron": "^31.0.0"
+    "electron": "^31.0.0",
+    "electron-builder": "^25.1.8"
   }
 }

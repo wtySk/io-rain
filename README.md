@@ -95,9 +95,28 @@ Config is saved to Electron `userData/config.json`.
 ### Scripts
 
 ```bash
-npm start    # run the overlay
-npm run dev  # same as start (dev flag reserved)
+npm start       # run from source (dev; keeps a terminal)
+npm run dev     # same as start
+npm run build   # package .app + .dmg → dist/
+npm run build:app  # .app only (faster)
 ```
+
+### Build a standalone `.app`
+
+No terminal needed after packaging — double-click like any Mac app.
+
+```bash
+npm install
+npm run build        # dist/lo-rain.app + dist/lo-rain-0.1.0.dmg
+# or faster (no DMG):
+npm run build:app    # dist/mac*/lo-rain.app
+```
+
+Then drag **`dist/mac-*/lo-rain.app`** (or the universal build) into **Applications**.
+
+First launch: if macOS blocks the app, open **System Settings → Privacy & Security** and click **Open Anyway** (unsigned local build).
+
+Optional login item: **System Settings → General → Login Items** → add `lo-rain.app`.
 
 ---
 
@@ -190,9 +209,28 @@ lo-rain/
 ### 命令
 
 ```bash
-npm start    # 启动
-npm run dev  # 同 start
+npm start          # 源码启动（开发用，会占终端）
+npm run dev        # 同 start
+npm run build      # 打包 .app + .dmg → dist/
+npm run build:app  # 只打 .app（更快）
 ```
+
+### 打包成 `.app`（推荐日常使用）
+
+打包后不用终端，像普通软件一样双击打开。
+
+```bash
+npm install
+npm run build        # 产出 dist/lo-rain.app 和 .dmg
+# 或更快（不要 DMG）：
+npm run build:app    # dist/mac*/lo-rain.app
+```
+
+把 **`dist/mac-*/lo-rain.app`** 拖进 **应用程序** 文件夹即可。
+
+首次打开若被拦截：**系统设置 → 隐私与安全性** → **仍要打开**（本地未签名构建常见）。
+
+开机自启：**系统设置 → 通用 → 登录项** → 添加 `lo-rain.app`。
 
 ---
 
